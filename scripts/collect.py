@@ -48,9 +48,9 @@ from classify import classify, is_unopened, norm
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
-FAMILIES = ["RTX 5070", "RX 9070", "RTX 4070", "RTX 4080"]
-MODELS = ["RX 9070", "RX 9070 XT", "RX 9070 GRE", "RTX 4070", "RTX 4070 SUPER", "RTX 4070 Ti",
-          "RTX 4070 Ti SUPER", "RTX 4080", "RTX 4080 SUPER", "RTX 5070", "RTX 5070 Ti"]
+FAMILIES = ["RTX 5070", "RTX 5080", "RX 9070", "RTX 4070", "RTX 4080"]
+MODELS = ["RX 9070 XT", "RTX 5070", "RTX 5070 Ti", "RTX 5080",  # 브리핑 파트 1 중고 대상 7종
+          "RTX 4070 SUPER", "RTX 4070 Ti SUPER", "RTX 4080 SUPER"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 HEADERS = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"}
@@ -61,7 +61,7 @@ SITES = {  # 사이트: (검색 URL, 매물 배열 식별 키, 판매중 값). �
 SKIPPED = ["bunjang"]
 PRICE_FLOOR = 100_000  # 이상치 1차: 가격 없음·0원 이하는 n_invalid, 10만 원 미만은 price_out_of_band(모델별 범위는 PLANNING 6.4 미정), 2차는 6.4의 중앙값 0.5~1.8배
 EXCLUDE_ORDER = ["not_selling", "duplicate", "buy_post", "system_or_laptop", "accessory_or_broken",
-                 "multi_model", "unclassified", "price_out_of_band", "price_outlier"]
+                 "multi_model", "unclassified", "non_target", "price_out_of_band", "price_outlier"]
 RANK = {"ok": 0, "broken": 1, "error": 2, "blocked": 3}
 
 
@@ -122,7 +122,7 @@ def to_price(v):
 
 
 def fetch_site(site, get):
-    """사이트 하나의 계열 4개를 받아 (상태 dict, 매물 목록)을 돌려준다."""
+    """사이트 하나의 계열 5개를 받아 (상태 dict, 매물 목록)을 돌려준다."""
     url_t, keys, selling = SITES[site]
     fams, items = {}, []
     for fam in FAMILIES:
@@ -176,7 +176,9 @@ def build(sources, items):
             seen_id.add((it["site"], it["id"]))
             seen_cross.setdefault(key, it["site"])
             it["model"], it["reason"] = classify(it["title"])
-            if it["reason"] is None and it["price"] < PRICE_FLOOR:
+            if it["reason"] is None and it["model"] not in MODELS:
+                it["reason"] = "non_target"  # RX 9070 비XT·RTX 4070 등: 분류는 하되 집계 대상 아님
+            elif it["reason"] is None and it["price"] < PRICE_FLOOR:
                 it["reason"] = "price_out_of_band"
         it["unopened"] = is_unopened(it["title"])
     for model in MODELS:
