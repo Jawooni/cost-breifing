@@ -1,7 +1,7 @@
 name: collect
 on:
   schedule:
-    - cron: "0 22 * * *"  # 매일 07:00 KST (UTC 22:00)
+    - cron: "50 21 * * *"  # 매일 06:50 KST (UTC 21:50)
   workflow_dispatch:
 permissions:
   contents: write
