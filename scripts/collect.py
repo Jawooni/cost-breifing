@@ -4,6 +4,7 @@
 - 403/429가 나오면 그 사이트의 남은 계열 요청을 멈추고 blocked로 기록한다. 다른 사이트는 계속한다.
 - 저장은 집계 수치뿐이다. 매물 제목·본문·판매자·좌표는 파일에 쓰지 않는다.
 - 어느 사이트도 ok가 아니면 파일을 쓰지 않고 exit 1 (워크플로 실패 = 알림 대용).
+- 오늘(KST) history 파일이 이미 있으면 요청 없이 exit 0 (하루 여러 번 예약해 둔 실행 중 첫 성공만 수집).
 
 출력 (data/latest.json 덮어쓰기, data/history/YYYY-MM-DD.json 같은 내용):
 {
@@ -227,6 +228,10 @@ def main():
         return r.status_code, r.text
 
     now = datetime.now(KST)
+    done = Path(a.out) / "history" / f"{now:%Y-%m-%d}.json"
+    if done.exists():
+        print(f"{done.name} 이미 있음: 오늘은 수집을 건너뛴다")
+        return
     sources, items = {}, []
     for site in SITES:
         sources[site], got = fetch_site(site, get)

@@ -1,7 +1,10 @@
 name: collect
 on:
   schedule:
-    - cron: "50 21 * * *"  # 매일 06:50 KST (UTC 21:50)
+    # 예약 실행은 누락될 수 있어 3회 시도한다. 그날 이미 수집했으면 collect.py가 건너뛴다
+    - cron: "27 20 * * *"  # 매일 05:27 KST (UTC 20:27)
+    - cron: "13 21 * * *"  # 매일 06:13 KST (UTC 21:13)
+    - cron: "53 21 * * *"  # 매일 06:53 KST (UTC 21:53)
   workflow_dispatch:
 permissions:
   contents: write
