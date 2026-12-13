@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "collected_at": "2026-12-13T09:18:08+09:00",
+  "collected_at": "2026-12-13T09:25:49+09:00",
   "sources": {
     "joongna": {
       "status": "ok",
@@ -13,7 +13,7 @@
         "RTX 5080": {
           "status": "ok",
           "http_status": 200,
-          "n_raw": 0
+          "n_raw": 50
         },
         "RX 9070": {
           "status": "ok",
@@ -31,19 +31,19 @@
           "n_raw": 50
         }
       },
-      "n_raw": 200,
+      "n_raw": 250,
       "n_invalid": 0,
       "excluded": {
         "not_selling": 0,
-        "duplicate": 3,
-        "buy_post": 6,
-        "system_or_laptop": 98,
+        "duplicate": 2,
+        "buy_post": 8,
+        "system_or_laptop": 107,
         "accessory_or_broken": 1,
-        "multi_model": 5,
+        "multi_model": 6,
         "unclassified": 0,
         "non_target": 19,
-        "price_out_of_band": 1,
-        "price_outlier": 6
+        "price_out_of_band": 2,
+        "price_outlier": 7
       }
     },
     "daangn": {
@@ -171,7 +171,7 @@
         "median": 2025000,
         "p75": 2120000,
         "max": 3200000,
-        "unopened_n": 9,
+        "unopened_n": 10,
         "unopened_median": 1950000,
         "direct_buy_ratio": 0.0
       },
@@ -182,8 +182,8 @@
         "median": 2000000,
         "p75": 2075000,
         "max": 3200000,
-        "unopened_n": 8,
-        "unopened_median": 1972500
+        "unopened_n": 9,
+        "unopened_median": 1950000
       },
       "daangn": {
         "n": 1,
@@ -199,25 +199,25 @@
     },
     "RTX 5080": {
       "all": {
-        "n": 23,
-        "min": 2600000,
+        "n": 50,
+        "min": 2450000,
         "p25": 2800000,
         "median": 3000000,
         "p75": 3600000,
-        "max": 4400000,
-        "unopened_n": 26,
-        "unopened_median": 3000000,
+        "max": 5290000,
+        "unopened_n": 35,
+        "unopened_median": 2930000,
         "direct_buy_ratio": 0.0
       },
       "joongna": {
-        "n": 0,
-        "min": null,
-        "p25": null,
-        "median": null,
-        "p75": null,
-        "max": null,
-        "unopened_n": 0,
-        "unopened_median": null
+        "n": 27,
+        "min": 2450000,
+        "p25": 2850000,
+        "median": 3000000,
+        "p75": 3595000,
+        "max": 5290000,
+        "unopened_n": 9,
+        "unopened_median": 2700000
       },
       "daangn": {
         "n": 23,
