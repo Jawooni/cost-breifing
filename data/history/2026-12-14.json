@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-14",
+  "collected_at": "2026-12-14T06:58:11+09:00",
+  "sources": {
+    "joongna": {
+      "status": "ok",
+      "families": {
+        "RTX 5070": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 50
+        },
+        "RTX 5080": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 50
+        },
+        "RX 9070": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 50
+        },
+        "RTX 4070": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 50
+        },
+        "RTX 4080": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 50
+        }
+      },
+      "n_raw": 250,
+      "n_invalid": 0,
+      "excluded": {
+        "not_selling": 0,
+        "duplicate": 1,
+        "buy_post": 5,
+        "system_or_laptop": 113,
+        "accessory_or_broken": 1,
+        "multi_model": 6,
+        "unclassified": 0,
+        "non_target": 16,
+        "price_out_of_band": 4,
+        "price_outlier": 10
+      }
+    },
+    "daangn": {
+      "status": "ok",
+      "families": {
+        "RTX 5070": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 29
+        },
+        "RTX 5080": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 48
+        },
+        "RX 9070": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 17
+        },
+        "RTX 4070": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 25
+        },
+        "RTX 4080": {
+          "status": "ok",
+          "http_status": 200,
+          "n_raw": 23
+        }
+      },
+      "n_raw": 142,
+      "n_invalid": 0,
+      "excluded": {
+        "not_selling": 0,
+        "duplicate": 36,
+        "buy_post": 15,
+        "system_or_laptop": 0,
+        "accessory_or_broken": 2,
+        "multi_model": 11,
+        "unclassified": 12,
+        "non_target": 5,
+        "price_out_of_band": 6,
+        "price_outlier": 1
+      }
+    },
+    "bunjang": {
+      "status": "skipped"
+    }
+  },
+  "models": {
+    "RX 9070 XT": {
+      "all": {
+        "n": 18,
+        "min": 1050000,
+        "p25": 1100000,
+        "median": 1159000,
+        "p75": 1222500,
+        "max": 1500000,
+        "unopened_n": 5,
+        "unopened_median": 1240000,
+        "direct_buy_ratio": 0.0
+      },
+      "joongna": {
+        "n": 16,
+        "min": 1050000,
+        "p25": 1100000,
+        "median": 1159000,
+        "p75": 1207500,
+        "max": 1450000,
+        "unopened_n": 4,
+        "unopened_median": 1240000
+      },
+      "daangn": {
+        "n": 2,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 1,
+        "unopened_median": null,
+        "direct_buy_ratio": 0.0
+      }
+    },
+    "RTX 5070": {
+      "all": {
+        "n": 9,
+        "min": 700000,
+        "p25": 1000000,
+        "median": 1100000,
+        "p75": 1200000,
+        "max": 1200000,
+        "unopened_n": 4,
+        "unopened_median": 1270000,
+        "direct_buy_ratio": 0.0
+      },
+      "joongna": {
+        "n": 8,
+        "min": 700000,
+        "p25": 1000000,
+        "median": 1100000,
+        "p75": 1200000,
+        "max": 1200000,
+        "unopened_n": 4,
+        "unopened_median": 1270000
+      },
+      "daangn": {
+        "n": 1,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 0,
+        "unopened_median": null,
+        "direct_buy_ratio": 0.0
+      }
+    },
+    "RTX 5070 Ti": {
+      "all": {
+        "n": 11,
+        "min": 1700000,
+        "p25": 1800000,
+        "median": 1880000,
+        "p75": 1950000,
+        "max": 2180000,
+        "unopened_n": 7,
+        "unopened_median": 1900000,
+        "direct_buy_ratio": 0.0
+      },
+      "joongna": {
+        "n": 10,
+        "min": 1700000,
+        "p25": 1800000,
+        "median": 1865000,
+        "p75": 1900000,
+        "max": 2000000,
+        "unopened_n": 6,
+        "unopened_median": 1900000
+      },
+      "daangn": {
+        "n": 1,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 1,
+        "unopened_median": null,
+        "direct_buy_ratio": 0.0
+      }
+    },
+    "RTX 5080": {
+      "all": {
+        "n": 48,
+        "min": 1600000,
+        "p25": 2775000,
+        "median": 3000000,
+        "p75": 3500000,
+        "max": 4400000,
+        "unopened_n": 29,
+        "unopened_median": 2900000,
+        "direct_buy_ratio": 0.0
+      },
+      "joongna": {
+        "n": 23,
+        "min": 1600000,
+        "p25": 2670000,
+        "median": 2850000,
+        "p75": 3225000,
+        "max": 4050000,
+        "unopened_n": 7,
+        "unopened_median": 2700000
+      },
+      "daangn": {
+        "n": 25,
+        "min": 2600000,
+        "p25": 2850000,
+        "median": 3300000,
+        "p75": 3600000,
+        "max": 4400000,
+        "unopened_n": 22,
+        "unopened_median": 3000000,
+        "direct_buy_ratio": 0.0
+      }
+    },
+    "RTX 4070 SUPER": {
+      "all": {
+        "n": 2,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 1,
+        "unopened_median": null,
+        "direct_buy_ratio": null
+      },
+      "joongna": {
+        "n": 2,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 1,
+        "unopened_median": null
+      },
+      "daangn": {
+        "n": 0,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 0,
+        "unopened_median": null,
+        "direct_buy_ratio": null
+      }
+    },
+    "RTX 4070 Ti SUPER": {
+      "all": {
+        "n": 5,
+        "min": 900000,
+        "p25": 1150000,
+        "median": 1350000,
+        "p75": 1350000,
+        "max": 1470000,
+        "unopened_n": 0,
+        "unopened_median": null,
+        "direct_buy_ratio": 1.0
+      },
+      "joongna": {
+        "n": 4,
+        "min": 900000,
+        "p25": 1087500,
+        "median": 1250000,
+        "p75": 1350000,
+        "max": 1350000,
+        "unopened_n": 0,
+        "unopened_median": null
+      },
+      "daangn": {
+        "n": 1,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 0,
+        "unopened_median": null,
+        "direct_buy_ratio": 1.0
+      }
+    },
+    "RTX 4080 SUPER": {
+      "all": {
+        "n": 9,
+        "min": 1500000,
+        "p25": 1780000,
+        "median": 1850000,
+        "p75": 1866700,
+        "max": 3250000,
+        "unopened_n": 0,
+        "unopened_median": null,
+        "direct_buy_ratio": null
+      },
+      "joongna": {
+        "n": 9,
+        "min": 1500000,
+        "p25": 1780000,
+        "median": 1850000,
+        "p75": 1866700,
+        "max": 3250000,
+        "unopened_n": 0,
+        "unopened_median": null
+      },
+      "daangn": {
+        "n": 0,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 0,
+        "unopened_median": null,
+        "direct_buy_ratio": null
+      }
+    }
+  }
+}
