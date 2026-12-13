@@ -84,16 +84,10 @@ def embedded_json(html):
     if rsc:
         text = "".join(json.loads(f'"{s}"') for s in rsc)
         for m in re.finditer(r'\[\{"[^"]{1,40}":', text):
-            depth = 0
-            for j in range(m.start(), min(len(text), m.start() + 2_000_000)):
-                depth += text[j] == "["
-                depth -= text[j] == "]"
-                if depth == 0:
-                    try:
-                        found.append(json.loads(text[m.start():j + 1]))
-                    except ValueError:
-                        pass
-                    break
+            try:  # 괄호 수를 세면 제목 속 짝 없는 "]"에서 잘린다
+                found.append(json.JSONDecoder().raw_decode(text, m.start())[0])
+            except ValueError:
+                pass
     return found
 
 
