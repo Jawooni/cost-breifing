@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17",
-  "collected_at": "2026-12-17T06:58:11+09:00",
+  "date": "2026-12-18",
+  "collected_at": "2026-12-18T06:58:13+09:00",
   "sources": {
     "joongna": {
       "status": "ok",
@@ -35,15 +35,15 @@
       "n_invalid": 0,
       "excluded": {
         "not_selling": 0,
-        "duplicate": 0,
-        "buy_post": 7,
-        "system_or_laptop": 104,
+        "duplicate": 1,
+        "buy_post": 8,
+        "system_or_laptop": 113,
         "accessory_or_broken": 1,
-        "multi_model": 4,
+        "multi_model": 3,
         "unclassified": 0,
-        "non_target": 15,
+        "non_target": 17,
         "price_out_of_band": 3,
-        "price_outlier": 5
+        "price_outlier": 3
       }
     },
     "daangn": {
@@ -52,22 +52,22 @@
         "RTX 5070": {
           "status": "ok",
           "http_status": 200,
-          "n_raw": 23
+          "n_raw": 29
         },
         "RTX 5080": {
           "status": "ok",
           "http_status": 200,
-          "n_raw": 52
+          "n_raw": 51
         },
         "RX 9070": {
           "status": "ok",
           "http_status": 200,
-          "n_raw": 15
+          "n_raw": 18
         },
         "RTX 4070": {
           "status": "ok",
           "http_status": 200,
-          "n_raw": 20
+          "n_raw": 22
         },
         "RTX 4080": {
           "status": "ok",
@@ -75,18 +75,18 @@
           "n_raw": 26
         }
       },
-      "n_raw": 136,
+      "n_raw": 146,
       "n_invalid": 0,
       "excluded": {
         "not_selling": 0,
-        "duplicate": 32,
-        "buy_post": 15,
+        "duplicate": 35,
+        "buy_post": 17,
         "system_or_laptop": 0,
         "accessory_or_broken": 2,
-        "multi_model": 12,
-        "unclassified": 8,
-        "non_target": 4,
-        "price_out_of_band": 5,
+        "multi_model": 11,
+        "unclassified": 10,
+        "non_target": 5,
+        "price_out_of_band": 7,
         "price_outlier": 1
       }
     },
@@ -97,25 +97,25 @@
   "models": {
     "RX 9070 XT": {
       "all": {
-        "n": 33,
-        "min": 800000,
-        "p25": 1230000,
+        "n": 27,
+        "min": 1100000,
+        "p25": 1215000,
         "median": 1300000,
-        "p75": 1400000,
-        "max": 1500000,
-        "unopened_n": 4,
-        "unopened_median": 1400000,
+        "p75": 1425000,
+        "max": 1700000,
+        "unopened_n": 5,
+        "unopened_median": 1240000,
         "direct_buy_ratio": 0.0
       },
       "joongna": {
-        "n": 31,
-        "min": 800000,
-        "p25": 1255000,
+        "n": 25,
+        "min": 1100000,
+        "p25": 1230000,
         "median": 1300000,
         "p75": 1400000,
-        "max": 1450000,
-        "unopened_n": 3,
-        "unopened_median": 1450000
+        "max": 1700000,
+        "unopened_n": 4,
+        "unopened_median": 1240000
       },
       "daangn": {
         "n": 2,
@@ -131,23 +131,23 @@
     },
     "RTX 5070": {
       "all": {
-        "n": 9,
+        "n": 10,
         "min": 700000,
-        "p25": 790000,
-        "median": 1170000,
-        "p75": 1200000,
-        "max": 1250000,
+        "p25": 857500,
+        "median": 1090000,
+        "p75": 1150000,
+        "max": 1320000,
         "unopened_n": 2,
         "unopened_median": null,
         "direct_buy_ratio": 0.0
       },
       "joongna": {
-        "n": 8,
+        "n": 9,
         "min": 700000,
-        "p25": 925000,
-        "median": 1185000,
-        "p75": 1212500,
-        "max": 1250000,
+        "p25": 1000000,
+        "median": 1130000,
+        "p75": 1150000,
+        "max": 1320000,
         "unopened_n": 2,
         "unopened_median": null
       },
@@ -167,23 +167,23 @@
       "all": {
         "n": 10,
         "min": 1180000,
-        "p25": 1562500,
-        "median": 1800000,
-        "p75": 1975000,
-        "max": 2200000,
-        "unopened_n": 10,
-        "unopened_median": 1950000,
+        "p25": 1770000,
+        "median": 1875000,
+        "p75": 2135000,
+        "max": 2400000,
+        "unopened_n": 5,
+        "unopened_median": 1800000,
         "direct_buy_ratio": 0.0
       },
       "joongna": {
         "n": 9,
         "min": 1180000,
-        "p25": 1500000,
-        "median": 1800000,
-        "p75": 1900000,
-        "max": 2200000,
-        "unopened_n": 9,
-        "unopened_median": 1950000
+        "p25": 1760000,
+        "median": 1850000,
+        "p75": 2000000,
+        "max": 2400000,
+        "unopened_n": 4,
+        "unopened_median": 1725000
       },
       "daangn": {
         "n": 1,
@@ -199,56 +199,56 @@
     },
     "RTX 5080": {
       "all": {
-        "n": 44,
-        "min": 1950000,
-        "p25": 2692500,
-        "median": 3000000,
-        "p75": 3520000,
+        "n": 35,
+        "min": 2400000,
+        "p25": 2700000,
+        "median": 3100000,
+        "p75": 3500000,
         "max": 4400000,
-        "unopened_n": 36,
+        "unopened_n": 42,
         "unopened_median": 3000000,
         "direct_buy_ratio": 0.0
       },
       "joongna": {
-        "n": 25,
-        "min": 1950000,
-        "p25": 2600000,
-        "median": 2800000,
+        "n": 18,
+        "min": 2400000,
+        "p25": 2662500,
+        "median": 3100000,
         "p75": 3500000,
-        "max": 3700000,
-        "unopened_n": 6,
-        "unopened_median": 2765000
+        "max": 4200000,
+        "unopened_n": 9,
+        "unopened_median": 2950000
       },
       "daangn": {
-        "n": 19,
-        "min": 2600000,
-        "p25": 2900000,
-        "median": 3000000,
-        "p75": 3650000,
+        "n": 17,
+        "min": 2650000,
+        "p25": 2800000,
+        "median": 3050000,
+        "p75": 3500000,
         "max": 4400000,
-        "unopened_n": 30,
-        "unopened_median": 3100000,
+        "unopened_n": 33,
+        "unopened_median": 3000000,
         "direct_buy_ratio": 0.0
       }
     },
     "RTX 4070 SUPER": {
       "all": {
-        "n": 4,
-        "min": 870000,
-        "p25": 870000,
-        "median": 900000,
-        "p75": 1005200,
+        "n": 5,
+        "min": 600000,
+        "p25": 780000,
+        "median": 870000,
+        "p75": 930000,
         "max": 1230800,
         "unopened_n": 1,
         "unopened_median": null,
         "direct_buy_ratio": null
       },
       "joongna": {
-        "n": 4,
-        "min": 870000,
-        "p25": 870000,
-        "median": 900000,
-        "p75": 1005200,
+        "n": 5,
+        "min": 600000,
+        "p25": 780000,
+        "median": 870000,
+        "p75": 930000,
         "max": 1230800,
         "unopened_n": 1,
         "unopened_median": null
@@ -267,24 +267,24 @@
     },
     "RTX 4070 Ti SUPER": {
       "all": {
-        "n": 4,
-        "min": 1350000,
-        "p25": 1350000,
-        "median": 1360000,
-        "p75": 1397500,
-        "max": 1480000,
-        "unopened_n": 0,
-        "unopened_median": null,
-        "direct_buy_ratio": 1.0
-      },
-      "joongna": {
         "n": 3,
         "min": 1350000,
         "p25": 1350000,
         "median": 1350000,
-        "p75": 1360000,
-        "max": 1370000,
-        "unopened_n": 0,
+        "p75": 1415000,
+        "max": 1480000,
+        "unopened_n": 1,
+        "unopened_median": null,
+        "direct_buy_ratio": 1.0
+      },
+      "joongna": {
+        "n": 2,
+        "min": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "max": null,
+        "unopened_n": 1,
         "unopened_median": null
       },
       "daangn": {
@@ -301,24 +301,24 @@
     },
     "RTX 4080 SUPER": {
       "all": {
-        "n": 10,
+        "n": 13,
         "min": 1540000,
-        "p25": 1617500,
-        "median": 1725000,
+        "p25": 1550000,
+        "median": 1670000,
         "p75": 1800000,
         "max": 1846200,
-        "unopened_n": 1,
+        "unopened_n": 0,
         "unopened_median": null,
         "direct_buy_ratio": 1.0
       },
       "joongna": {
-        "n": 9,
+        "n": 12,
         "min": 1540000,
-        "p25": 1600000,
-        "median": 1700000,
-        "p75": 1800000,
+        "p25": 1550000,
+        "median": 1635000,
+        "p75": 1762500,
         "max": 1846200,
-        "unopened_n": 1,
+        "unopened_n": 0,
         "unopened_median": null
       },
       "daangn": {
