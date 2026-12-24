@@ -18,7 +18,7 @@
       "n_raw": 0, "n_invalid": 0,             # n_invalid: 가격 없음·0원 이하. 50% 초과면 broken
       "excluded": {"not_selling": 0, "duplicate": 0, ..., "price_outlier": 0}
     },
-    "bunjang": {"status": "skipped"}
+    "bunjang": {"status": "skipped"}          # 수집하지 않는 사이트(SKIPPED). models에도 그 사이트 칸이 없다
   },
   "models": {
     "RTX 5070": {
@@ -58,9 +58,10 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 HEADERS = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"}
 SITES = {  # 사이트: (검색 URL, 매물 배열 식별 키, 판매중 값). 번개장터는 Phase 0 미통과라 skipped
     "joongna": ("https://web.joongna.com/search/{}", {"seq", "price", "title", "state"}, 0),
-    "daangn": ("https://www.daangn.com/kr/buy-sell/?search={}", {"id", "price", "title", "status"}, "Ongoing"),
+    # 당근 일시중지(2026-12-25, AWS WAF challenge로 차단). 재개: 아래 줄 주석을 풀고 SKIPPED에서 "daangn"을 뺀다
+    # "daangn": ("https://www.daangn.com/kr/buy-sell/?search={}", {"id", "price", "title", "status"}, "Ongoing"),
 }
-SKIPPED = ["bunjang"]
+SKIPPED = ["daangn", "bunjang"]
 BLOCK_CODES = (202, 403, 429)
 RETRY_GAP = timedelta(minutes=30)  # 수동 실행 등으로 막힌 사이트를 연달아 부르지 않게 하는 최소 간격
 PRICE_FLOOR = 100_000  # 이상치 1차: 가격 없음·0원 이하는 n_invalid, 10만 원 미만은 price_out_of_band(모델별 범위는 PLANNING 6.4 미정), 2차는 6.4의 중앙값 0.5~1.8배
