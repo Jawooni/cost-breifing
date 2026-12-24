@@ -1,10 +1,11 @@
 """중고나라·당근에서 GPU 계열별 매물을 받아 모델별 집계 JSON을 만든다 (하루 1회 실행용).
 
-- 비로그인 GET, 순차, 요청 간 2초, 재시도 없음. URL·헤더는 discover.py·probe_actions.py와 같다.
-- 403/429가 나오면 그 사이트의 남은 계열 요청을 멈추고 blocked로 기록한다. 다른 사이트는 계속한다.
+- 비로그인 GET, 순차, 요청 간 2초, 한 실행 안에서는 재시도 없음. URL·헤더는 discover.py·probe_actions.py와 같다.
+- 202(AWS WAF 봇 확인)/403/429가 나오면 그 사이트의 남은 계열 요청을 멈추고 blocked로 기록한다. 다른 사이트는 계속한다.
 - 저장은 집계 수치뿐이다. 매물 제목·본문·판매자·좌표는 파일에 쓰지 않는다.
 - 어느 사이트도 ok가 아니면 파일을 쓰지 않고 exit 1 (워크플로 실패 = 알림 대용).
-- 오늘(KST) history 파일이 이미 있으면 요청 없이 exit 0 (하루 여러 번 예약해 둔 실행 중 첫 성공만 수집).
+- 하루 여러 번 실행해도 오늘(KST) 이미 받은 계열은 다시 부르지 않는다. 실패한 계열만, 직전 시도에서 30분이 지났을 때 다시 받는다.
+  이미 받은 매물은 .state/items.json(커밋 안 함, Actions 캐시로 전달)에 두고 합쳐 집계한다. 새로 받은 것이 없으면 data/를 고치지 않는다.
 
 출력 (data/latest.json 덮어쓰기, data/history/YYYY-MM-DD.json 같은 내용):
 {
@@ -13,7 +14,7 @@
   "sources": {
     "<joongna|daangn>": {
       "status": "ok|blocked|broken|error",    # 계열 중 가장 나쁜 상태. 결과 0건은 실패 아님, 계열 전부 0건이면 broken
-      "families": {"RTX 5070": {"status": ..., "http_status": 200|null, "n_raw": 50}, ...},
+      "families": {"RTX 5070": {"status": ..., "http_status": 200|null, "n_raw": 50}, ...},   # blocked에는 waf_action(응답 헤더 값)
       "n_raw": 0, "n_invalid": 0,             # n_invalid: 가격 없음·0원 이하. 50% 초과면 broken
       "excluded": {"not_selling": 0, "duplicate": 0, ..., "price_outlier": 0}
     },
@@ -60,6 +61,8 @@ SITES = {  # 사이트: (검색 URL, 매물 배열 식별 키, 판매중 값). �
     "daangn": ("https://www.daangn.com/kr/buy-sell/?search={}", {"id", "price", "title", "status"}, "Ongoing"),
 }
 SKIPPED = ["bunjang"]
+BLOCK_CODES = (202, 403, 429)
+RETRY_GAP = timedelta(minutes=30)  # 수동 실행 등으로 막힌 사이트를 연달아 부르지 않게 하는 최소 간격
 PRICE_FLOOR = 100_000  # 이상치 1차: 가격 없음·0원 이하는 n_invalid, 10만 원 미만은 price_out_of_band(모델별 범위는 PLANNING 6.4 미정), 2차는 6.4의 중앙값 0.5~1.8배
 EXCLUDE_ORDER = ["not_selling", "duplicate", "buy_post", "system_or_laptop", "accessory_or_broken",
                  "multi_model", "unclassified", "non_target", "price_out_of_band", "price_outlier"]
@@ -116,23 +119,30 @@ def to_price(v):
     return p if p > 0 else None
 
 
-def fetch_site(site, get):
-    """사이트 하나의 계열 5개를 받아 (상태 dict, 매물 목록)을 돌려준다."""
+def fetch_site(site, get, prev):
+    """사이트 하나의 계열 중 prev에서 아직 못 받은 것만 받아, 합친 (상태 dict, 매물 목록)을 돌려준다."""
     url_t, keys, selling = SITES[site]
-    fams, items = {}, []
+    fams = {k: v for k, v in prev["families"].items() if v["status"] == "ok"}
+    items = list(prev["items"])
     for fam in FAMILIES:
+        if fam in fams:
+            continue
         try:
-            status, html = get(site, url_t.format(quote(fam)))
+            status, html, waf = get(site, url_t.format(quote(fam)))
         except httpx.HTTPError as e:
             fams[fam] = {"status": "error", "http_status": None, "n_raw": 0, "error": type(e).__name__}
             continue
-        if status in (403, 429):
-            fams[fam] = {"status": "blocked", "http_status": status, "n_raw": 0}
+        if status in BLOCK_CODES:
+            fams[fam] = {"status": "blocked", "http_status": status, "n_raw": 0, "waf_action": waf}
             break  # 차단 징후: 이 사이트의 남은 계열은 부르지 않는다
         if status != 200:
             fams[fam] = {"status": "error", "http_status": status, "n_raw": 0}
             continue
-        raw = max((find_items(o, keys) for o in embedded_json(html)), key=len, default=[])
+        try:
+            raw = max((find_items(o, keys) for o in embedded_json(html)), key=len, default=[])
+        except ValueError as e:  # 페이지 속 JSON 조각이 깨짐: 이 계열만 실패로 두고 계속한다
+            fams[fam] = {"status": "error", "http_status": status, "n_raw": 0, "error": type(e).__name__}
+            continue
         fams[fam] = {"status": "ok", "http_status": status, "n_raw": len(raw)}
         for d in raw:
             items.append({"site": site, "id": str(d.get("seq", d.get("id"))), "title": str(d["title"]),
@@ -209,31 +219,60 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", metavar="DIR")
     ap.add_argument("--out", default=str(ROOT / "data"))
+    ap.add_argument("--state", default=str(ROOT / ".state" / "items.json"))
     a = ap.parse_args()
     calls = [0]
 
     def get(site, url):
         if a.offline:
-            return 200, (Path(a.offline) / f"{site}.html").read_text(encoding="utf-8")
+            return 200, (Path(a.offline) / f"{site}.html").read_text(encoding="utf-8"), None
         if calls[0]:
             time.sleep(2)
         calls[0] += 1
         r = httpx.get(url, headers=HEADERS, follow_redirects=True, timeout=20)
-        return r.status_code, r.text
+        waf = r.headers.get("x-amzn-waf-action")
+        if r.status_code != 200:
+            print(f"[{site}] HTTP {r.status_code} x-amzn-waf-action={waf} server={r.headers.get('server')} bytes={len(r.content)}")
+        return r.status_code, r.text, waf
 
     now = datetime.now(KST)
     done = Path(a.out) / "history" / f"{now:%Y-%m-%d}.json"
-    if done.exists():
-        print(f"{done.name} 이미 있음: 오늘은 수집을 건너뛴다")
+    state_path = Path(a.state)
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    if state.get("date") != f"{now:%Y-%m-%d}":
+        state = {}
+    if done.exists() and not state:
+        print(f"{done.name} 이미 있고 이어받을 매물이 없음: 건너뛴다")
+        return
+    prev = state.get("sites") or {s: {"families": {}, "items": []} for s in SITES}
+    n_ok = sum(f["status"] == "ok" for p in prev.values() for f in p["families"].values())
+    if n_ok == len(SITES) * len(FAMILIES):
+        print("오늘 모든 계열을 이미 받음: 건너뛴다")
+        return
+    if state and now - datetime.fromisoformat(state["tried_at"]) < RETRY_GAP:
+        print(f"직전 시도({state['tried_at']})에서 30분이 안 지남: 건너뛴다")
         return
     sources, items = {}, []
+    state = {"date": f"{now:%Y-%m-%d}", "tried_at": now.isoformat(timespec="seconds"), "sites": {}}
     for site in SITES:
-        sources[site], got = fetch_site(site, get)
+        sources[site], got = fetch_site(site, get, prev[site])
+        state["sites"][site] = {"families": sources[site]["families"], "items": got}
         items += got if sources[site]["status"] != "broken" else []  # 구조가 깨진 사이트는 집계에서 뺀다 (3.2)
         f =sources[site]["families"]
         print(f"[{site}] status={sources[site]['status']} n_raw={sources[site]['n_raw']} "
               f"n_invalid={sources[site]['n_invalid']} families="
               + ",".join(f"{k}:{v['status']}/{v['http_status']}/{v['n_raw']}" for k, v in f.items()))
+        if sources[site]["status"] != "ok":
+            bad = ", ".join(f"{k} {v['status']}/{v['http_status']}" for k, v in f.items() if v["status"] != "ok")
+            print(f"::warning title={site} 수집 실패::status={sources[site]['status']} {bad}")
+        zero = [k for k, v in f.items() if v["status"] == "ok" and v["n_raw"] == 0]
+        if zero:
+            print(f"::warning title={site} 0건 계열::{', '.join(zero)} (응답은 정상, 페이지 구조 변경 의심)")
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    if done.exists() and sum(f["status"] == "ok" for s in sources.values() for f in s["families"].values()) == n_ok:
+        print("재시도했지만 새로 받은 계열이 없음: data/를 그대로 둔다")
+        return
     for site in SKIPPED:
         sources[site] = {"status": "skipped"}
     if not any(s["status"] == "ok" for s in sources.values()):

@@ -1,11 +1,6 @@
 name: collect
 on:
-  schedule:
-    # 예약 실행은 누락될 수 있어 3회 시도한다. 그날 이미 수집했으면 collect.py가 건너뛴다
-    - cron: "27 20 * * *"  # 매일 05:27 KST (UTC 20:27)
-    - cron: "13 21 * * *"  # 매일 06:13 KST (UTC 21:13)
-    - cron: "53 21 * * *"  # 매일 06:53 KST (UTC 21:53)
-  workflow_dispatch:
+  workflow_dispatch:  # Apps Script가 02시대·04시대(KST)에 요청한다. GitHub 예약은 몇 시간씩 늦게 돌아 쓰지 않는다
 permissions:
   contents: write
 jobs:
@@ -17,6 +12,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install httpx
+      - uses: actions/cache@v4  # 같은 날 재시도가 앞 실행의 매물을 이어받게 한다
+        with:
+          path: .state
+          key: items-${{ github.run_id }}
+          restore-keys: items-
       - run: python scripts/collect.py
       - name: commit data
         run: |
